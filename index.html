@@ -5,21 +5,32 @@
  <meta name="viewport" content="width=device-width,initial-scale=1">
  <meta name="theme-color" content="#071933">
  <meta name="color-scheme" content="only light">
- <meta name="robots" content="noindex,nofollow">
+ <link rel="canonical" href="https://aviaunit.ru/">
  <title>AVIAUNIT — Авиационные компоненты</title>
  <meta name="description" content="Поставки запасных частей, материалов и оборудования для гражданской авиации. AVIAUNIT работает с авиакомпаниями и центрами технического обслуживания.">
  <meta property="og:title" content="AVIAUNIT — Авиационные компоненты">
  <meta property="og:description" content="Поставки запасных частей, материалов и оборудования для гражданской авиации. AVIAUNIT работает с авиакомпаниями и центрами технического обслуживания.">
  <meta property="og:type" content="website">
+ <meta property="og:image" content="https://aviaunit.ru/media/hangar.webp">
  <link rel="icon" type="image/svg+xml" href="./media/mark.svg">
  <link rel="alternate" hreflang="ru" href="./index.html">
  <link rel="alternate" hreflang="en" href="./en.html">
  <link rel="preload" href="./fonts/manrope-bold.ttf" as="font" type="font/ttf" crossorigin>
  <link rel="stylesheet" href="./style.css">
 </head>
-<body id="top">
-<a href="#about" class="skip" data-t="skip">Перейти к содержанию</a>
-<main>
+<body id="top" class="front" data-page="">
+<a href="#content" class="skip" data-t="skip">Перейти к содержанию</a>
+   <header class="header wrap">
+    <a class="brand" href="./index.html"><svg class="mark" viewBox="0 0 62 42" fill="currentColor" aria-hidden="true"><path d="M0 40 31.5 2H44L14 40Z"/><path d="M22 40 46.5 9l4 12.2L36 40Z"/><path fill="#ff5a26" d="m44 40 9.1-11.8L57 40Z"/></svg><span>AVIAUNIT</span></a>
+    <nav id="navigation" data-label="label" aria-label="Основная навигация"><a href="./company.html" data-t="nav.0">О компании</a><a href="./parts.html" data-t="nav.1">Направления</a><a href="./markets.html" data-t="nav.2">Заказчикам</a><a href="./records.html" data-t="nav.3">Документы</a><a href="#contact" data-t="nav.4">Контакты</a></nav>
+    <div class="tools">
+     <div class="language" role="group" data-label="languages" aria-label="Выбор языка"><a lang="ru" href="./index.html" hreflang="ru" aria-label="Русский" aria-current="page">RU</a><span class="vline" aria-hidden="true"></span><a lang="en" href="./en.html" hreflang="en" aria-label="English">EN</a></div>
+     <button type="button" id="menu" data-open="Меню" data-close="Закрыть меню" aria-label="Меню" aria-controls="explorer" aria-expanded="false"><span></span><span></span></button>
+    </div>
+   </header>
+<main id="content">
+ <article id="entry" hidden></article>
+ <div id="home">
  <section class="hero" aria-labelledby="headline">
    <div class="cover" aria-hidden="true">
     <picture>
@@ -28,14 +39,7 @@
     </picture>
     <canvas id="clouds"></canvas><canvas id="rotor"></canvas>
    </div>
-   <header class="header wrap">
-    <a class="brand" href="#top"><svg class="mark" viewBox="0 0 62 42" fill="currentColor" aria-hidden="true"><path d="M0 40 31.5 2H44L14 40Z"/><path d="M22 40 46.5 9l4 12.2L36 40Z"/><path fill="#ff5a26" d="m44 40 9.1-11.8L57 40Z"/></svg><span>AVIAUNIT</span></a>
-    <nav id="navigation" data-label="label" aria-label="Основная навигация"><a href="#about" data-t="nav.0">О компании</a><a href="#supply" data-t="nav.1">Направления</a><a href="#process" data-t="nav.2">Как работаем</a><a href="#questions" data-t="nav.3">Вопросы</a><a href="#contact" data-t="nav.4">Контакты</a></nav>
-    <div class="tools">
-     <div class="language" role="group" data-label="languages" aria-label="Выбор языка"><a lang="ru" href="./index.html" hreflang="ru" aria-label="Русский" aria-current="page">RU</a><span class="vline" aria-hidden="true"></span><a lang="en" href="./en.html" hreflang="en" aria-label="English">EN</a></div>
-     <button type="button" id="menu" data-open="Меню" data-close="Закрыть меню" aria-label="Меню" aria-controls="navigation" aria-expanded="false"><span></span><span></span></button>
-    </div>
-   </header>
+
    <div class="intro wrap">
       <h1 id="headline" data-t="headline">Авиационные<br>компоненты</h1>
       <p data-t="lead">Поставки для авиакомпаний и&nbsp;центров<br class="wide"> технического обслуживания</p>
@@ -50,6 +54,7 @@
      <p class="statement" data-t="intro"><strong>AVIAUNIT</strong> организует поставки запчастей и&nbsp;оборудования для гражданской авиации.</p>
      <p class="context" data-t="about">Работаем с&nbsp;отделами закупок и&nbsp;инженерными службами авиакомпаний и&nbsp;центров технического обслуживания.</p>
      <a class="download" download="AVIAUNIT.pdf" href="./AVIAUNIT.pdf"><svg width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></svg><span data-t="pdf">Скачать презентацию</span><small>PDF</small></a>
+     <a class="subtle" href="./company.html"><span data-t="inside">О компании</span><svg class="arrow" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a>
     </div>
    </div>
  </section>
@@ -62,16 +67,33 @@
     </div>
     <div class="catalog">
      <h2 class="caption" id="supply-title" data-t="nav.1">Направления</h2>
-     <div class="list"><details name="directions" open><summary><span data-t="lines.0.0">Запчасти и агрегаты</span><i aria-hidden="true"></i></summary><p data-t="lines.0.1">Подбираем компоненты для самолётов и&nbsp;вертолётов с&nbsp;учётом требований к&nbsp;их состоянию и&nbsp;сопроводительным документам.</p></details>
-<details name="directions"><summary><span data-t="lines.1.0">Двигатели и модули</span><i aria-hidden="true"></i></summary><p data-t="lines.1.1">Рассматриваем заявки на&nbsp;двигатели, отдельные модули и&nbsp;комплектующие. Уточняем требования к&nbsp;ресурсу и&nbsp;истории обслуживания.</p></details>
-<details name="directions"><summary><span data-t="lines.2.0">Оборудование салона</span><i aria-hidden="true"></i></summary><p data-t="lines.2.1">Подбираем материалы и&nbsp;элементы интерьера для ремонта и&nbsp;обновления пассажирских салонов.</p></details>
-<details name="directions"><summary><span data-t="lines.3.0">Наземное оборудование</span><i aria-hidden="true"></i></summary><p data-t="lines.3.1">Подбираем технику и&nbsp;оснастку для обслуживания воздушных судов на&nbsp;перроне и&nbsp;в&nbsp;ангаре.</p></details>
-<details name="directions"><summary><span data-t="lines.4.0">Снабжение центров ТОиР</span><i aria-hidden="true"></i></summary><p data-t="lines.4.1">Подбираем расходные материалы, инструмент и&nbsp;контрольно-измерительное оборудование для технического обслуживания и&nbsp;ремонта.</p></details></div>
+     <div class="list"><details name="directions" open><summary><span data-t="lines.0.0">Запчасти и агрегаты</span><i aria-hidden="true"></i></summary><p data-t="lines.0.1">Подбираем компоненты для самолётов и&nbsp;вертолётов с&nbsp;учётом требований к&nbsp;их состоянию и&nbsp;сопроводительным документам.</p><a class="flowlink" href="./components.html"><span data-t="chapter">Подробнее</span><svg class="arrow" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></details>
+<details name="directions"><summary><span data-t="lines.1.0">Двигатели и модули</span><i aria-hidden="true"></i></summary><p data-t="lines.1.1">Рассматриваем заявки на&nbsp;двигатели, отдельные модули и&nbsp;комплектующие. Уточняем требования к&nbsp;ресурсу и&nbsp;истории обслуживания.</p><a class="flowlink" href="./engines.html"><span data-t="chapter">Подробнее</span><svg class="arrow" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></details>
+<details name="directions"><summary><span data-t="lines.2.0">Оборудование салона</span><i aria-hidden="true"></i></summary><p data-t="lines.2.1">Подбираем материалы и&nbsp;элементы интерьера для ремонта и&nbsp;обновления пассажирских салонов.</p><a class="flowlink" href="./cabin.html"><span data-t="chapter">Подробнее</span><svg class="arrow" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></details>
+<details name="directions"><summary><span data-t="lines.3.0">Наземное оборудование</span><i aria-hidden="true"></i></summary><p data-t="lines.3.1">Подбираем технику и&nbsp;оснастку для обслуживания воздушных судов на&nbsp;перроне и&nbsp;в&nbsp;ангаре.</p><a class="flowlink" href="./ground.html"><span data-t="chapter">Подробнее</span><svg class="arrow" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></details>
+<details name="directions"><summary><span data-t="lines.4.0">Снабжение центров ТОиР</span><i aria-hidden="true"></i></summary><p data-t="lines.4.1">Подбираем расходные материалы, инструмент и&nbsp;контрольно-измерительное оборудование для технического обслуживания и&nbsp;ремонта.</p><a class="flowlink" href="./tools.html"><span data-t="chapter">Подробнее</span><svg class="arrow" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></details></div>
+     <div class="categories"><a class="flowlink" href="./parts.html"><span data-t="all">Все направления</span><svg class="arrow" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a><a class="flowlink" href="./equipment.html"><span data-t="equipment">Оборудование</span><svg class="arrow" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></div>
     </div>
    </div>
  </section>
+ <section class="warehouse" aria-labelledby="ware-title">
+    <div class="warehouse-photo"></div>
+    <div class="wrap">
+      <h2 id="ware-title" class="caption" data-t="ware">Складская инфраструктура</h2>
+      <p class="metric"><span id="area">1&thinsp;200</span> <span data-t="meters">м²</span></p>
+      <p class="warehouse-desc" data-t="wareText">Для комплектации заказов используем склад площадью 1&nbsp;200&nbsp;м². По каждой позиции проверяем наличие, состояние и комплект документов.</p>
+      <a class="subtle" href="./warehouse.html"><span data-t="chapter">Подробнее</span><svg class="arrow" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a>
+    </div>
+ </section>
+ <section class="audience" aria-labelledby="people-title">
+   <div class="wrap">
+     <h2 class="caption" id="people-title" data-t="passengers">Кому мы помогаем</h2>
+     <div class="audience-grid"><h3 data-t="hh">От авиакомпании до&nbsp;ремонтного участка</h3>
+     <div><a class="rowlink" href="./airlines.html"><span data-t="clients.0">Авиакомпании</span><svg class="arrow" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a><a class="rowlink" href="./mro.html"><span data-t="clients.1">Центры ТОиР</span><svg class="arrow" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a><a class="rowlink" href="./business.html"><span data-t="clients.2">Деловая авиация</span><svg class="arrow" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a><a class="rowlink" href="./rotorcraft.html"><span data-t="clients.3">Вертолётные операторы</span><svg class="arrow" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></div></div>
+   </div>
+ </section>
  <section class="skyline" aria-labelledby="modes-title">
-  <img class="wing" alt="" loading="lazy" width="1902" height="827" src="./media/wing.webp">
+  <div class="wing" aria-hidden="true"></div>
   <div class="wrap">
    <h2 class="caption" id="modes-title" data-t="schedule">Виды заявок</h2>
    <div class="switch" role="group" aria-labelledby="modes-title" hidden><button type="button" aria-pressed="true" aria-controls="mode-0" data-t="modes.0">Плановые</button><button type="button" aria-pressed="false" aria-controls="mode-1" data-t="modes.1">Срочные</button></div>
@@ -86,6 +108,14 @@
     <ol><li><div class="step"><span aria-hidden="true">01</span><svg aria-hidden="true" viewBox="0 0 40 40" width="40" height="40" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M8 4h16l8 8v21a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3Z"/><path d="M23 4v9h9M12 20h13M12 27h9"/></svg></div><h3 data-t="steps.0.0">Запрос</h3><p data-t="steps.0.1">Пришлите список в&nbsp;привычном для вас формате. Уточним требования технической службы и&nbsp;желаемые сроки.</p></li><li><div class="step"><span aria-hidden="true">02</span><svg aria-hidden="true" viewBox="0 0 40 40" width="40" height="40" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" fill="none"><circle cx="17" cy="17" r="13"/><path d="m26.6 26.6 9.2 9.2M11 17.5l4.4 4.4 7-8.5"/></svg></div><h3 data-t="steps.1.0">Проверка</h3><p data-t="steps.1.1">Уточним происхождение компонентов, проверим документы и&nbsp;применимые ограничения на&nbsp;поставку.</p></li><li><div class="step"><span aria-hidden="true">03</span><svg aria-hidden="true" viewBox="0 0 40 40" width="40" height="40" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" fill="none"><rect x="3" y="7" width="34" height="26" rx="4"/><path d="m4 9 14 11a3 3 0 0 0 4 0L36 9"/></svg></div><h3 data-t="steps.2.0">Предложение</h3><p data-t="steps.2.1">Ответим по&nbsp;каждой позиции. Для подтверждённых позиций укажем состояние, комплект документов и&nbsp;условия поставки.</p></li></ol>
    </div>
  </section>
+ <section class="reference" aria-labelledby="manual-title">
+    <div class="wrap">
+      <div class="tech" aria-hidden="true"><div class="steel"></div></div>
+      <div><h2 id="manual-title" data-t="manual">Справочник закупщика</h2>
+      <a class="rowlink" href="./rfq.html"><span data-t="docnav.0">Подготовка запроса</span><svg class="arrow" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a><a class="rowlink" href="./offer.html"><span data-t="docnav.1">Сравнение предложений</span><svg class="arrow" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a><a class="rowlink" href="./records.html"><span data-t="docnav.2">Проверка документов</span><svg class="arrow" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a><a class="rowlink" href="./glossary.html"><span data-t="docnav.3">Термины и обозначения</span><svg class="arrow" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a>
+      <a class="flowlink" href="./library.html"><span data-t="guide">Центр информации</span><svg class="arrow" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></div>
+    </div>
+ </section>
  <section class="questions" id="questions" aria-labelledby="faq-title">
    <div class="wrap faqs">
     <h2 id="faq-title" data-t="faq">Вопросы о&nbsp;поставках</h2>
@@ -96,6 +126,7 @@
 <details><summary><span data-t="questions.4.0">Что входит в предложение?</span><i aria-hidden="true"></i></summary><p data-t="questions.4.1">По&nbsp;каждой подтверждённой позиции укажем состояние, стоимость, срок и&nbsp;условия поставки. Отдельно отметим позиции, по&nbsp;которым ещё нужна информация.</p></details></div>
    </div>
  </section>
+ </div>
 </main>
 <footer id="contact">
  <div class="wrap">
@@ -106,9 +137,19 @@
    <button id="copy" hidden aria-label="Скопировать адрес" title="Скопировать адрес" data-copied="Адрес скопирован" data-select="Адрес выделен. Скопируйте его." type="button"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2.3"/><path d="M15.8 5V4.6a1.7 1.7 0 0 0-1.7-1.7H5.3A1.7 1.7 0 0 0 3.6 4.6v9.1a1.7 1.7 0 0 0 1.7 1.7h.3"/></svg><svg class="check" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4.1 12.4 4.7 4.7L20 6.5"/></svg></button>
   </div>
   <div class="feedback"><span class="notice" data-t="preview">Адрес пока не принимает письма</span><span id="feedback" role="status" aria-live="polite"></span></div>
-  <div class="base"><a class="brand" href="#top"><svg class="mark" viewBox="0 0 62 42" fill="currentColor" aria-hidden="true"><path d="M0 40 31.5 2H44L14 40Z"/><path d="M22 40 46.5 9l4 12.2L36 40Z"/><path fill="#ff5a26" d="m44 40 9.1-11.8L57 40Z"/></svg><span>AVIAUNIT</span></a><nav data-label="footer" aria-label="Навигация в подвале"><a href="#about" data-t="nav.0">О компании</a><a href="#supply" data-t="nav.1">Направления</a><a href="#process" data-t="nav.2">Как работаем</a><a href="#questions" data-t="nav.3">Вопросы</a><a href="#contact" data-t="nav.4">Контакты</a></nav><a class="back" href="#top"><span data-t="top">Наверх</span><svg class="arrow" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></div>
+  <div class="footmap" id="footmap"><div><a class="groupname" href="./parts.html">Авиационные компоненты</a><a href="./components.html">Запчасти и агрегаты</a><a href="./engines.html">Двигатели и модули</a><a href="./cabin.html">Пассажирский салон</a><a href="./materials.html">Расходные материалы</a></div><div><a class="groupname" href="./equipment.html">Оборудование и инструмент</a><a href="./ground.html">Наземное обслуживание</a><a href="./testing.html">Контрольное оборудование</a><a href="./tools.html">Инструмент и оснастка</a><a href="./stands.html">Стенды и ложементы</a></div><div><a class="groupname" href="./markets.html">Кому мы помогаем</a><a href="./airlines.html">Авиакомпании</a><a href="./mro.html">Центры ТОиР</a><a href="./business.html">Деловая авиация</a><a href="./rotorcraft.html">Вертолётные операторы</a></div><div><a class="groupname" href="./supply.html">Организация поставок</a><a href="./planned.html">Плановые поставки</a><a href="./urgent.html">Срочные заявки</a><a href="./warehouse.html">Складская инфраструктура</a><a href="./consolidation.html">Комплектование партий</a></div><div><a class="groupname" href="./records.html">Качество и документы</a><a href="./origin.html">Происхождение компонентов</a><a href="./trace.html">Прослеживаемость</a><a href="./condition.html">Состояние и история</a><a href="./acceptance.html">Приёмка поставки</a></div><div><a class="groupname" href="./library.html">Центр информации</a><a href="./company.html">О компании</a><a href="./rfq.html">Подготовка запроса</a><a href="./offer.html">Разбор предложения</a><a href="./glossary.html">Справочник закупщика</a></div></div>
+  <div class="base"><a class="brand" href="./index.html"><svg class="mark" viewBox="0 0 62 42" fill="currentColor" aria-hidden="true"><path d="M0 40 31.5 2H44L14 40Z"/><path d="M22 40 46.5 9l4 12.2L36 40Z"/><path fill="#ff5a26" d="m44 40 9.1-11.8L57 40Z"/></svg><span>AVIAUNIT</span></a><nav data-label="footer" aria-label="Навигация в подвале"><a href="./company.html" data-t="nav.0">О компании</a><a href="./parts.html" data-t="nav.1">Направления</a><a href="./markets.html" data-t="nav.2">Заказчикам</a><a href="./records.html" data-t="nav.3">Документы</a><a href="#contact" data-t="nav.4">Контакты</a></nav><a class="back" href="#top"><span data-t="top">Наверх</span><svg class="arrow" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></div>
  </div>
 </footer>
+<dialog id="explorer" aria-labelledby="nav-title">
+ <div class="wrap">
+  <div class="searchbar"><svg aria-hidden="true" viewBox="0 0 28 28" width="27" height="27" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11.6" cy="11.6" r="8.7"/><path d="m18 18 7 7"/></svg><label for="find" id="nav-title" class="sr" data-t="query">Поиск по сайту</label><input type="search" id="find" placeholder="Поиск по сайту" autocomplete="off"><button id="dismiss" type="button" data-label="close" aria-label="Закрыть меню"><svg viewBox="0 0 28 28" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 5 18 18M5 23 23 5"/></svg></button></div>
+  <div class="quicknav"><a href="./index.html" data-t="backhome">Главная</a><a href="./index.html#questions" data-t="assist">Вопросы и ответы</a><a href="#contact" data-t="nav.4">Контакты</a></div>
+  <div id="matches" aria-live="polite" hidden></div>
+  <p id="empty" hidden data-t="empty">Совпадений нет. Попробуйте другое слово или откройте раздел в меню.</p>
+  <div class="footmap" id="menu-map"><div><a class="groupname" href="./parts.html">Авиационные компоненты</a><a href="./components.html">Запчасти и агрегаты</a><a href="./engines.html">Двигатели и модули</a><a href="./cabin.html">Пассажирский салон</a><a href="./materials.html">Расходные материалы</a></div><div><a class="groupname" href="./equipment.html">Оборудование и инструмент</a><a href="./ground.html">Наземное обслуживание</a><a href="./testing.html">Контрольное оборудование</a><a href="./tools.html">Инструмент и оснастка</a><a href="./stands.html">Стенды и ложементы</a></div><div><a class="groupname" href="./markets.html">Кому мы помогаем</a><a href="./airlines.html">Авиакомпании</a><a href="./mro.html">Центры ТОиР</a><a href="./business.html">Деловая авиация</a><a href="./rotorcraft.html">Вертолётные операторы</a></div><div><a class="groupname" href="./supply.html">Организация поставок</a><a href="./planned.html">Плановые поставки</a><a href="./urgent.html">Срочные заявки</a><a href="./warehouse.html">Складская инфраструктура</a><a href="./consolidation.html">Комплектование партий</a></div><div><a class="groupname" href="./records.html">Качество и документы</a><a href="./origin.html">Происхождение компонентов</a><a href="./trace.html">Прослеживаемость</a><a href="./condition.html">Состояние и история</a><a href="./acceptance.html">Приёмка поставки</a></div><div><a class="groupname" href="./library.html">Центр информации</a><a href="./company.html">О компании</a><a href="./rfq.html">Подготовка запроса</a><a href="./offer.html">Разбор предложения</a><a href="./glossary.html">Справочник закупщика</a></div></div>
+ </div>
+</dialog>
 <div hidden aria-hidden="true"><img alt="" id="bank" src="./media/clouds.webp"><img alt="" id="atlas" src="./media/rotor.webp"></div>
-<script src="./motion.js"></script><script src="./site.js"></script>
+<script src="./directory.js"></script><script src="./motion.js"></script><script src="./site.js"></script>
 </body></html>

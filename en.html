@@ -5,21 +5,32 @@
  <meta name="viewport" content="width=device-width,initial-scale=1">
  <meta name="theme-color" content="#071933">
  <meta name="color-scheme" content="only light">
- <meta name="robots" content="noindex,nofollow">
+ <link rel="canonical" href="https://aviaunit.ru/en.html">
  <title>AVIAUNIT — Aircraft components</title>
  <meta name="description" content="Aircraft parts, materials and equipment for civil aviation. AVIAUNIT works with airlines and maintenance organisations.">
  <meta property="og:title" content="AVIAUNIT — Aircraft components">
  <meta property="og:description" content="Aircraft parts, materials and equipment for civil aviation. AVIAUNIT works with airlines and maintenance organisations.">
  <meta property="og:type" content="website">
+ <meta property="og:image" content="https://aviaunit.ru/media/hangar.webp">
  <link rel="icon" type="image/svg+xml" href="./media/mark.svg">
  <link rel="alternate" hreflang="ru" href="./index.html">
  <link rel="alternate" hreflang="en" href="./en.html">
  <link rel="preload" href="./fonts/manrope-bold.ttf" as="font" type="font/ttf" crossorigin>
  <link rel="stylesheet" href="./style.css">
 </head>
-<body id="top">
-<a href="#about" class="skip" data-t="skip">Skip to content</a>
-<main>
+<body id="top" class="front" data-page="">
+<a href="#content" class="skip" data-t="skip">Skip to content</a>
+   <header class="header wrap">
+    <a class="brand" href="./en.html"><svg class="mark" viewBox="0 0 62 42" fill="currentColor" aria-hidden="true"><path d="M0 40 31.5 2H44L14 40Z"/><path d="M22 40 46.5 9l4 12.2L36 40Z"/><path fill="#ff5a26" d="m44 40 9.1-11.8L57 40Z"/></svg><span>AVIAUNIT</span></a>
+    <nav id="navigation" data-label="label" aria-label="Main navigation"><a href="./en-company.html" data-t="nav.0">About us</a><a href="./en-parts.html" data-t="nav.1">Products</a><a href="./en-markets.html" data-t="nav.2">Customers</a><a href="./en-records.html" data-t="nav.3">Quality</a><a href="#contact" data-t="nav.4">Contact</a></nav>
+    <div class="tools">
+     <div class="language" role="group" data-label="languages" aria-label="Language"><a lang="ru" href="./index.html" hreflang="ru" aria-label="Русский">RU</a><span class="vline" aria-hidden="true"></span><a lang="en" href="./en.html" hreflang="en" aria-label="English" aria-current="page">EN</a></div>
+     <button type="button" id="menu" data-open="Menu" data-close="Close menu" aria-label="Menu" aria-controls="explorer" aria-expanded="false"><span></span><span></span></button>
+    </div>
+   </header>
+<main id="content">
+ <article id="entry" hidden></article>
+ <div id="home">
  <section class="hero" aria-labelledby="headline">
    <div class="cover" aria-hidden="true">
     <picture>
@@ -28,14 +39,7 @@
     </picture>
     <canvas id="clouds"></canvas><canvas id="rotor"></canvas>
    </div>
-   <header class="header wrap">
-    <a class="brand" href="#top"><svg class="mark" viewBox="0 0 62 42" fill="currentColor" aria-hidden="true"><path d="M0 40 31.5 2H44L14 40Z"/><path d="M22 40 46.5 9l4 12.2L36 40Z"/><path fill="#ff5a26" d="m44 40 9.1-11.8L57 40Z"/></svg><span>AVIAUNIT</span></a>
-    <nav id="navigation" data-label="label" aria-label="Main navigation"><a href="#about" data-t="nav.0">About us</a><a href="#supply" data-t="nav.1">What we supply</a><a href="#process" data-t="nav.2">How we work</a><a href="#questions" data-t="nav.3">FAQ</a><a href="#contact" data-t="nav.4">Contact</a></nav>
-    <div class="tools">
-     <div class="language" role="group" data-label="languages" aria-label="Language"><a lang="ru" href="./index.html" hreflang="ru" aria-label="Русский">RU</a><span class="vline" aria-hidden="true"></span><a lang="en" href="./en.html" hreflang="en" aria-label="English" aria-current="page">EN</a></div>
-     <button type="button" id="menu" data-open="Menu" data-close="Close menu" aria-label="Menu" aria-controls="navigation" aria-expanded="false"><span></span><span></span></button>
-    </div>
-   </header>
+
    <div class="intro wrap">
       <h1 id="headline" data-t="headline">Aircraft<br>components</h1>
       <p data-t="lead">Parts and equipment for airlines<br class="wide"> and aircraft maintenance providers</p>
@@ -50,6 +54,7 @@
      <p class="statement" data-t="intro"><strong>AVIAUNIT</strong> sources spare parts and equipment for civil aviation.</p>
      <p class="context" data-t="about">We work with procurement and engineering teams at airlines and aircraft maintenance organisations.</p>
      <a class="download" download="AVIAUNIT.pdf" href="./AVIAUNIT.pdf"><svg width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></svg><span data-t="pdf">Company profile (RU)</span><small>PDF</small></a>
+     <a class="subtle" href="./en-company.html"><span data-t="inside">About AVIAUNIT</span><svg class="arrow" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a>
     </div>
    </div>
  </section>
@@ -61,17 +66,34 @@
      <div class="photo-tools" hidden><span id="counter" aria-hidden="true">01 / 05</span><div><button type="button" id="prev" data-label="previous" aria-label="Previous category"><svg class="arrow" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></button><button type="button" id="next" data-label="next" aria-label="Next category"><svg class="arrow" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></button></div></div>
     </div>
     <div class="catalog">
-     <h2 class="caption" id="supply-title" data-t="nav.1">What we supply</h2>
-     <div class="list"><details name="directions" open><summary><span data-t="lines.0.0">Parts and assemblies</span><i aria-hidden="true"></i></summary><p data-t="lines.0.1">We source aircraft and helicopter components to meet your requirements for condition and documentation.</p></details>
-<details name="directions"><summary><span data-t="lines.1.0">Engines and modules</span><i aria-hidden="true"></i></summary><p data-t="lines.1.1">We review requests for engines, modules and parts against your requirements for remaining life and maintenance history.</p></details>
-<details name="directions"><summary><span data-t="lines.2.0">Cabin equipment</span><i aria-hidden="true"></i></summary><p data-t="lines.2.1">We source materials and interior components for cabin repairs and refurbishment.</p></details>
-<details name="directions"><summary><span data-t="lines.3.0">Ground support equipment</span><i aria-hidden="true"></i></summary><p data-t="lines.3.1">We handle enquiries for equipment used on the ramp and in the hangar.</p></details>
-<details name="directions"><summary><span data-t="lines.4.0">MRO supplies</span><i aria-hidden="true"></i></summary><p data-t="lines.4.1">We source consumables, tools and test equipment for aircraft maintenance and repair.</p></details></div>
+     <h2 class="caption" id="supply-title" data-t="nav.1">Products</h2>
+     <div class="list"><details name="directions" open><summary><span data-t="lines.0.0">Parts and assemblies</span><i aria-hidden="true"></i></summary><p data-t="lines.0.1">We source aircraft and helicopter components to meet your requirements for condition and documentation.</p><a class="flowlink" href="./en-components.html"><span data-t="chapter">Read more</span><svg class="arrow" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></details>
+<details name="directions"><summary><span data-t="lines.1.0">Engines and modules</span><i aria-hidden="true"></i></summary><p data-t="lines.1.1">We review requests for engines, modules and parts against your requirements for remaining life and maintenance history.</p><a class="flowlink" href="./en-engines.html"><span data-t="chapter">Read more</span><svg class="arrow" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></details>
+<details name="directions"><summary><span data-t="lines.2.0">Cabin equipment</span><i aria-hidden="true"></i></summary><p data-t="lines.2.1">We source materials and interior components for cabin repairs and refurbishment.</p><a class="flowlink" href="./en-cabin.html"><span data-t="chapter">Read more</span><svg class="arrow" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></details>
+<details name="directions"><summary><span data-t="lines.3.0">Ground support equipment</span><i aria-hidden="true"></i></summary><p data-t="lines.3.1">We handle enquiries for equipment used on the ramp and in the hangar.</p><a class="flowlink" href="./en-ground.html"><span data-t="chapter">Read more</span><svg class="arrow" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></details>
+<details name="directions"><summary><span data-t="lines.4.0">MRO supplies</span><i aria-hidden="true"></i></summary><p data-t="lines.4.1">We source consumables, tools and test equipment for aircraft maintenance and repair.</p><a class="flowlink" href="./en-tools.html"><span data-t="chapter">Read more</span><svg class="arrow" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></details></div>
+     <div class="categories"><a class="flowlink" href="./en-parts.html"><span data-t="all">All products</span><svg class="arrow" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a><a class="flowlink" href="./en-equipment.html"><span data-t="equipment">Equipment</span><svg class="arrow" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></div>
     </div>
    </div>
  </section>
+ <section class="warehouse" aria-labelledby="ware-title">
+    <div class="warehouse-photo"></div>
+    <div class="wrap">
+      <h2 id="ware-title" class="caption" data-t="ware">Warehouse infrastructure</h2>
+      <p class="metric"><span id="area">1&thinsp;200</span> <span data-t="meters">m²</span></p>
+      <p class="warehouse-desc" data-t="wareText">We use a 1,200&nbsp;m² warehouse to prepare orders. We check availability, condition and records for each item.</p>
+      <a class="subtle" href="./en-warehouse.html"><span data-t="chapter">Read more</span><svg class="arrow" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a>
+    </div>
+ </section>
+ <section class="audience" aria-labelledby="people-title">
+   <div class="wrap">
+     <h2 class="caption" id="people-title" data-t="passengers">Who we work with</h2>
+     <div class="audience-grid"><h3 data-t="hh">From airlines to&nbsp;repair shops</h3>
+     <div><a class="rowlink" href="./en-airlines.html"><span data-t="clients.0">Airlines</span><svg class="arrow" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a><a class="rowlink" href="./en-mro.html"><span data-t="clients.1">Maintenance organisations</span><svg class="arrow" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a><a class="rowlink" href="./en-business.html"><span data-t="clients.2">Business aviation</span><svg class="arrow" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a><a class="rowlink" href="./en-rotorcraft.html"><span data-t="clients.3">Helicopter operators</span><svg class="arrow" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></div></div>
+   </div>
+ </section>
  <section class="skyline" aria-labelledby="modes-title">
-  <img class="wing" alt="" loading="lazy" width="1902" height="827" src="./media/wing.webp">
+  <div class="wing" aria-hidden="true"></div>
   <div class="wrap">
    <h2 class="caption" id="modes-title" data-t="schedule">Types of enquiry</h2>
    <div class="switch" role="group" aria-labelledby="modes-title" hidden><button type="button" aria-pressed="true" aria-controls="mode-0" data-t="modes.0">Planned</button><button type="button" aria-pressed="false" aria-controls="mode-1" data-t="modes.1">Urgent</button></div>
@@ -86,6 +108,14 @@
     <ol><li><div class="step"><span aria-hidden="true">01</span><svg aria-hidden="true" viewBox="0 0 40 40" width="40" height="40" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M8 4h16l8 8v21a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3Z"/><path d="M23 4v9h9M12 20h13M12 27h9"/></svg></div><h3 data-t="steps.0.0">Enquiry</h3><p data-t="steps.0.1">Send your list in your usual format. We clarify technical requirements and delivery dates with your team.</p></li><li><div class="step"><span aria-hidden="true">02</span><svg aria-hidden="true" viewBox="0 0 40 40" width="40" height="40" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" fill="none"><circle cx="17" cy="17" r="13"/><path d="m26.6 26.6 9.2 9.2M11 17.5l4.4 4.4 7-8.5"/></svg></div><h3 data-t="steps.1.0">Review</h3><p data-t="steps.1.1">We check component origin, available documentation and applicable trade restrictions before confirming availability.</p></li><li><div class="step"><span aria-hidden="true">03</span><svg aria-hidden="true" viewBox="0 0 40 40" width="40" height="40" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" fill="none"><rect x="3" y="7" width="34" height="26" rx="4"/><path d="m4 9 14 11a3 3 0 0 0 4 0L36 9"/></svg></div><h3 data-t="steps.2.0">Quotation</h3><p data-t="steps.2.1">We reply to each item on your list and agree on delivery terms for the items we can supply.</p></li></ol>
    </div>
  </section>
+ <section class="reference" aria-labelledby="manual-title">
+    <div class="wrap">
+      <div class="tech" aria-hidden="true"><div class="steel"></div></div>
+      <div><h2 id="manual-title" data-t="manual">Buyer resources</h2>
+      <a class="rowlink" href="./en-rfq.html"><span data-t="docnav.0">Preparing an enquiry</span><svg class="arrow" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a><a class="rowlink" href="./en-offer.html"><span data-t="docnav.1">Comparing offers</span><svg class="arrow" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a><a class="rowlink" href="./en-records.html"><span data-t="docnav.2">Documentation review</span><svg class="arrow" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a><a class="rowlink" href="./en-glossary.html"><span data-t="docnav.3">Terms and definitions</span><svg class="arrow" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a>
+      <a class="flowlink" href="./en-library.html"><span data-t="guide">Resource centre</span><svg class="arrow" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></div>
+    </div>
+ </section>
  <section class="questions" id="questions" aria-labelledby="faq-title">
    <div class="wrap faqs">
     <h2 id="faq-title" data-t="faq">Supply enquiries</h2>
@@ -96,6 +126,7 @@
 <details><summary><span data-t="questions.4.0">What does a quotation cover?</span><i aria-hidden="true"></i></summary><p data-t="questions.4.1">We specify condition, price, timing and delivery terms for each confirmed item. We flag any items that still need clarification.</p></details></div>
    </div>
  </section>
+ </div>
 </main>
 <footer id="contact">
  <div class="wrap">
@@ -106,9 +137,19 @@
    <button id="copy" hidden aria-label="Copy email address" title="Copy email address" data-copied="Email address copied" data-select="Address selected. Copy the text." type="button"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2.3"/><path d="M15.8 5V4.6a1.7 1.7 0 0 0-1.7-1.7H5.3A1.7 1.7 0 0 0 3.6 4.6v9.1a1.7 1.7 0 0 0 1.7 1.7h.3"/></svg><svg class="check" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4.1 12.4 4.7 4.7L20 6.5"/></svg></button>
   </div>
   <div class="feedback"><span class="notice" data-t="preview">This mailbox is not yet active</span><span id="feedback" role="status" aria-live="polite"></span></div>
-  <div class="base"><a class="brand" href="#top"><svg class="mark" viewBox="0 0 62 42" fill="currentColor" aria-hidden="true"><path d="M0 40 31.5 2H44L14 40Z"/><path d="M22 40 46.5 9l4 12.2L36 40Z"/><path fill="#ff5a26" d="m44 40 9.1-11.8L57 40Z"/></svg><span>AVIAUNIT</span></a><nav data-label="footer" aria-label="Footer navigation"><a href="#about" data-t="nav.0">About us</a><a href="#supply" data-t="nav.1">What we supply</a><a href="#process" data-t="nav.2">How we work</a><a href="#questions" data-t="nav.3">FAQ</a><a href="#contact" data-t="nav.4">Contact</a></nav><a class="back" href="#top"><span data-t="top">Back to top</span><svg class="arrow" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></div>
+  <div class="footmap" id="footmap"><div><a class="groupname" href="./en-parts.html">Aircraft components</a><a href="./en-components.html">Parts and assemblies</a><a href="./en-engines.html">Engines and modules</a><a href="./en-cabin.html">Cabin interiors</a><a href="./en-materials.html">Consumables</a></div><div><a class="groupname" href="./en-equipment.html">Equipment and tooling</a><a href="./en-ground.html">Ground support equipment</a><a href="./en-testing.html">Test equipment</a><a href="./en-tools.html">Tools and fixtures</a><a href="./en-stands.html">Stands and cradles</a></div><div><a class="groupname" href="./en-markets.html">Who we work with</a><a href="./en-airlines.html">Airlines</a><a href="./en-mro.html">Maintenance organisations</a><a href="./en-business.html">Business aviation</a><a href="./en-rotorcraft.html">Helicopter operators</a></div><div><a class="groupname" href="./en-supply.html">Supply planning</a><a href="./en-planned.html">Planned supply</a><a href="./en-urgent.html">Urgent enquiries</a><a href="./en-warehouse.html">Warehouse infrastructure</a><a href="./en-consolidation.html">Grouping consignments</a></div><div><a class="groupname" href="./en-records.html">Quality and records</a><a href="./en-origin.html">Component origin</a><a href="./en-trace.html">Traceability</a><a href="./en-condition.html">Condition and history</a><a href="./en-acceptance.html">Receiving inspection</a></div><div><a class="groupname" href="./en-library.html">Resource centre</a><a href="./en-company.html">About AVIAUNIT</a><a href="./en-rfq.html">Preparing an enquiry</a><a href="./en-offer.html">Reviewing a quotation</a><a href="./en-glossary.html">Buyer glossary</a></div></div>
+  <div class="base"><a class="brand" href="./en.html"><svg class="mark" viewBox="0 0 62 42" fill="currentColor" aria-hidden="true"><path d="M0 40 31.5 2H44L14 40Z"/><path d="M22 40 46.5 9l4 12.2L36 40Z"/><path fill="#ff5a26" d="m44 40 9.1-11.8L57 40Z"/></svg><span>AVIAUNIT</span></a><nav data-label="footer" aria-label="Footer navigation"><a href="./en-company.html" data-t="nav.0">About us</a><a href="./en-parts.html" data-t="nav.1">Products</a><a href="./en-markets.html" data-t="nav.2">Customers</a><a href="./en-records.html" data-t="nav.3">Quality</a><a href="#contact" data-t="nav.4">Contact</a></nav><a class="back" href="#top"><span data-t="top">Back to top</span><svg class="arrow" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></div>
  </div>
 </footer>
+<dialog id="explorer" aria-labelledby="nav-title">
+ <div class="wrap">
+  <div class="searchbar"><svg aria-hidden="true" viewBox="0 0 28 28" width="27" height="27" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11.6" cy="11.6" r="8.7"/><path d="m18 18 7 7"/></svg><label for="find" id="nav-title" class="sr" data-t="query">Search the site</label><input type="search" id="find" placeholder="Search the site" autocomplete="off"><button id="dismiss" type="button" data-label="close" aria-label="Close menu"><svg viewBox="0 0 28 28" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 5 18 18M5 23 23 5"/></svg></button></div>
+  <div class="quicknav"><a href="./en.html" data-t="backhome">Home</a><a href="./en.html#questions" data-t="assist">Frequently asked questions</a><a href="#contact" data-t="nav.4">Contact</a></div>
+  <div id="matches" aria-live="polite" hidden></div>
+  <p id="empty" hidden data-t="empty">No matches. Try another keyword or browse the sections below.</p>
+  <div class="footmap" id="menu-map"><div><a class="groupname" href="./en-parts.html">Aircraft components</a><a href="./en-components.html">Parts and assemblies</a><a href="./en-engines.html">Engines and modules</a><a href="./en-cabin.html">Cabin interiors</a><a href="./en-materials.html">Consumables</a></div><div><a class="groupname" href="./en-equipment.html">Equipment and tooling</a><a href="./en-ground.html">Ground support equipment</a><a href="./en-testing.html">Test equipment</a><a href="./en-tools.html">Tools and fixtures</a><a href="./en-stands.html">Stands and cradles</a></div><div><a class="groupname" href="./en-markets.html">Who we work with</a><a href="./en-airlines.html">Airlines</a><a href="./en-mro.html">Maintenance organisations</a><a href="./en-business.html">Business aviation</a><a href="./en-rotorcraft.html">Helicopter operators</a></div><div><a class="groupname" href="./en-supply.html">Supply planning</a><a href="./en-planned.html">Planned supply</a><a href="./en-urgent.html">Urgent enquiries</a><a href="./en-warehouse.html">Warehouse infrastructure</a><a href="./en-consolidation.html">Grouping consignments</a></div><div><a class="groupname" href="./en-records.html">Quality and records</a><a href="./en-origin.html">Component origin</a><a href="./en-trace.html">Traceability</a><a href="./en-condition.html">Condition and history</a><a href="./en-acceptance.html">Receiving inspection</a></div><div><a class="groupname" href="./en-library.html">Resource centre</a><a href="./en-company.html">About AVIAUNIT</a><a href="./en-rfq.html">Preparing an enquiry</a><a href="./en-offer.html">Reviewing a quotation</a><a href="./en-glossary.html">Buyer glossary</a></div></div>
+ </div>
+</dialog>
 <div hidden aria-hidden="true"><img alt="" id="bank" src="./media/clouds.webp"><img alt="" id="atlas" src="./media/rotor.webp"></div>
-<script src="./motion.js"></script><script src="./site.js"></script>
+<script src="./directory.js"></script><script src="./motion.js"></script><script src="./site.js"></script>
 </body></html>

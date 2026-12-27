@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://aviaunit.ru/sitemap.xml
