@@ -20,37 +20,76 @@ window.AviaIndex=[["@parts","Авиационные компоненты","Aircr
  const directory=()=>roots.map(root=>`<div><a class="groupname" href="${href(root.id)}">${root.title}</a>${root.kids.map(n=>`<a href="${href(n.id)}">${n.title}</a>`).join('')}</div>`).join('');
  const art={parts:'alloy',equipment:'hangar',markets:'air',supply:'storage',records:'alloy',library:'panel',components:'panel',engines:'engine',cabin:'cabin',materials:'alloy',ground:'ground',tools:'alloy',testing:'panel',stands:'hangar',airlines:'air',mro:'hangar',business:'cabin',rotorcraft:'cloudscape',urgent:'air',planned:'hangar',origin:'hangar',trace:'alloy',condition:'engine',acceptance:'storage',company:'hangar',warehouse:'storage',consolidation:'storage',rfq:'air',offer:'storage',glossary:'engine'};
  const visual=n=>art[n.depth===2?n.up.id:n.id]||art[n.group.id];
- const catalogNode={id:'catalog',depth:0,title:pick('Каталог компонентов','Component index'),desc:pick('Поиск по английскому наименованию из технической документации. Наличие, состояние и возможность поставки уточняем по запросу.','Search by the English description used in your technical documentation. Availability, condition and eligibility for supply are checked on request.'),kids:[]};
- nodes.catalog=catalogNode;pages.push(catalogNode);
- function renderCatalog(){
-   const items=(typeof window!=='undefined'?window.AviaNames:inventory)||[];
-   const group=x=>/^[0-9]/.test(x)?'0–9':x.charAt(0);
-   const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
-   const letters=[...new Set(items.map(group))];
-   const count=items.length.toString().replace(/\B(?=(\d{3})+(?!\d))/g,ru?' ':',');
-   const find=pick('Поиск по названию','Search descriptions');
-   return `<section class="chapter art-panel inventory-top">
-     <div class="chapter-photo"></div>
-     <div class="wrap"><nav class="crumbs" aria-label="${pick('Путь по сайту','Breadcrumbs')}"><a href="${href('')}">${pick('Главная','Home')}</a></nav>
-     <h1 id="chapter-title">${catalogNode.title}</h1><p>${catalogNode.desc}</p></div>
-    </section>
-    <div class="wrap inventory">
-     <div class="index-head"><h2 class="caption">${pick('Указатель наименований','Description index')}</h2>
-     <div class="qresult"><output id="catalog-hits" aria-live="polite">${count}</output> ${pick('из','of')} ${count}</div></div>
-     <div class="catalog-form" hidden><label for="catalog-input" class="sr">${find}</label>
-       <svg width="25" height="25" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="9"/><path d="m18 18 8 8"/></svg>
-       <input type="search" id="catalog-input" autocomplete="off" maxlength="80" placeholder="${pick('Например, SEAT BELT','For example, SEAT BELT')}">
-       <button type="button" id="clear-index">${pick('Сбросить','Clear')}</button>
+ const indexTitle=pick('Каталог авиационных компонентов','Aircraft component catalogue');
+ const catalogNode={id:'catalog',depth:0,title:indexTitle,desc:pick('Выберите раздел или введите название детали на английском языке. В перечне сохранены сокращения из технических ведомостей.','Browse by category or search by English part name. The index includes the abbreviations used in technical lists.'),kids:[]};
+ const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,ru?' ':',');
+ const esc=x=>x.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+ const langIndex=ru?0:1;
+ const tok=x=>x.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+ const lookup=[];
+ if(inventory.length){
+   nodes.catalog=catalogNode;pages.push(catalogNode);
+   for(const section of inventory){
+     for(const group of section.groups){
+       const {id,art,items,related}=group, used=new Set();
+       const entries=items.map(label=>{
+         const slug='part-'+tok(label);
+         let anchor=slug,suffix=1;
+         while(used.has(anchor))anchor=slug+'-'+(++suffix);
+         used.add(anchor);
+         lookup.push([label,id,anchor,group.title[langIndex]]);
+         return {label,anchor};
+       });
+       const record={id,depth:1,up:catalogNode,title:group.title[langIndex],desc:group.desc[langIndex],art,related,section,entries};
+       if(nodes[id]||!nodes[related])throw Error('Unknown catalogue mapping '+id);
+       nodes[id]=record;pages.push(record);catalogNode.kids.push(record);
+     }
+   }
+ }
+ const catalogLinks=new Set(['parts','equipment','components','cabin','engines','assemblies','materials','testing','airframe','seating','instruments','glossary','tools','library']);
+ function seeIndex(id){
+   if(!catalogLinks.has(id))return '';
+   const direct=catalogNode.kids.filter(t=>t.related===id);
+   return `<aside class="browse-index"><div class="wrap"><div><h2 class="caption">${pick('Поиск по наименованию','Find a part')}</h2>${link('catalog',indexTitle,'rowlink')}</div>
+    <div>${direct.length?direct.map(t=>link(t.id,t.title,'minorlink')).join(''):'<p>'+pick('Внутри разделов собраны английские наименования и обозначения из технических ведомостей.','Browse English component names and abbreviations from technical lists.')+'</p>'}</div>
+   </div></aside>`;
+ }
+ function renderCatalog(id){
+   const n=nodes[id],hub=id==='catalog',hits=hub?lookup.length:n.entries.length;
+   const crumbs=[link('' ,pick('Главная','Home'),'plain'),link('parts',nodes.parts.title,'plain')];
+   if(!hub)crumbs.push(link('catalog',pick('Каталог','Catalogue'),'plain'));
+   const keyword=hub?pick('Найти по названию','Search descriptions'):pick('Поиск в этом разделе','Search this section');
+   const metrics=hub?pick('Все наименования','All descriptions') : pick('Наименования на английском','English descriptions');
+   const top=`<section class="chapter inventory-top art-${hub?'panel':n.art}"><div class="chapter-photo"></div>
+     <div class="wrap"><nav class="crumbs" aria-label="${pick('Путь по сайту','Breadcrumbs')}">${crumbs.join('<span aria-hidden="true">/</span>')}</nav>
+     <h1 id="chapter-title">${esc(n.title)}</h1><p>${esc(n.desc)}</p></div></section>
+     <div class="wrap inventory">
+     <div class="index-head"><h2 class="caption">${metrics}</h2><div class="qresult"><output id="catalog-hits" aria-live="polite">${fmt(hits)}</output> ${pick('из','of')} ${fmt(hits)}</div></div>
+     <div class="catalog-form" hidden>
+      <label for="catalog-input" class="sr">${keyword}</label>
+      <svg width="25" height="25" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="9"/><path d="m18 18 8 8"/></svg>
+      <input type="search" id="catalog-input" autocomplete="off" maxlength="80" placeholder="${keyword}">
+      <button type="button" id="clear-index">${pick('Сбросить','Clear')}</button>
      </div>
-     <div class="alphabet" hidden role="group" aria-label="${pick('По первой букве','First letter')}"><button type="button" data-letter="" aria-pressed="true">${pick('Все','All')}</button>${letters.map(k=>`<button type="button" data-letter="${k}" aria-pressed="false">${k}</button>`).join('')}</div>
-     <p hidden id="no-matches">${pick('Совпадений нет. Попробуйте ввести часть наименования на английском языке.','No matches. Try a shorter part of the English description.')}</p>
-     <ul class="item-list" lang="en">${items.map(s=>`<li>${escape(s)}</li>`).join('')}</ul>
-     <div class="index-end"><button id="show-more" type="button" hidden>${pick('Показать ещё','Show more')}${glyph}</button><a href="${href('rfq')}">${pick('Как составить запрос','Preparing an enquiry')}${glyph}</a></div>
-    </div>`;
+     <p hidden id="no-matches">${pick('Совпадений нет. Введите часть английского названия или попробуйте другое написание.','No matches. Try a shorter part of the name or a different spelling.')}</p>`;
+   let body;
+   if(hub){
+      const db=lookup.sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0).map(([label,part,hash,category])=>[label,href(part)+(offline?'!':'#')+hash,category]);
+      body=`<template id="part-index">${esc(JSON.stringify(db))}</template>
+       <ul class="search-hits" hidden></ul><div class="parts-groups">${inventory.map(section=>`<section class="parts-topic">
+        <h3>${esc(section.title[langIndex])}</h3><div>${section.groups.map(g=>`<a href="${href(g.id)}"><span>${esc(g.title[langIndex])}</span><small>${g.items.length}</small>${glyph}</a>`).join('')}</div>
+       </section>`).join('')}</div>`;
+   }else{
+      body=`<ul class="item-list" lang="en">${n.entries.map(e=>`<li id="${e.anchor}"><a href="${offline?href(id)+'!':'#'}${e.anchor}">${esc(e.label)}</a></li>`).join('')}</ul>`;
+   }
+   const related=hub?[]:n.section.groups.filter(g=>g.id!==id);
+   const extras=hub?'':`<section class="related"><div class="wrap"><h2 class="caption">${pick('По теме','Related topics')}</h2><div>${link(n.related,nodes[n.related].title,'rowlink')}${related.map(g=>link(g.id,nodes[g.id].title,'rowlink')).join('')}</div></div></section>`;
+   return top+body+`<p class="index-note">${pick('Указатель служит для поиска по названиям. Наличие, состояние и возможность поставки уточняем по запросу.','This directory is a reference for component names. Availability, condition and eligibility for supply are checked on request.')}</p>
+   <div class="index-end">${hub?link('parts',nodes.parts.title,'plain'):link('catalog',indexTitle,'plain')}${link('rfq',pick('Как составить запрос','Preparing an enquiry'),'plain')}</div></div>`+extras;
  }
 
  function article(id){
-   if(id==='catalog')return renderCatalog();
+   if(id==='catalog'||id.startsWith('catalog-'))return renderCatalog(id);
    const node=nodes[id], {title,desc,depth,group,up,kids}=node;
    const crumbs=[`<a href="${href('')}">${pick('Главная','Home')}</a>`];
    if(depth)crumbs.push(`<a href="${href(group.id)}">${group.title}</a>`);
@@ -73,7 +112,7 @@ window.AviaIndex=[["@parts","Авиационные компоненты","Aircr
    return `<section class="chapter art-${visual(node)}">
      <div class="chapter-photo"></div><div class="wrap"><nav class="crumbs" aria-label="${pick('Путь по сайту','Breadcrumbs')}">${crumbs.join('<span aria-hidden="true">/</span>')}</nav>
      <h1 id="chapter-title" tabindex="-1">${title}</h1><p>${desc}</p></div>
-   </section>${main}
+   </section>${main}${seeIndex(id)}
    <section class="related"><div class="wrap">
     <h2 class="caption">${depth?relative:label}</h2>
     <div>${siblings.map(n=>link(n.id,n.title,'rowlink')).join('')}</div>

@@ -4,12 +4,13 @@ document.documentElement.classList.add('js');
 const menu=document.getElementById('menu'),explorer=document.getElementById('explorer');
 const find=document.getElementById('find'),matches=document.getElementById('matches');
 const offline=!!window.AviaText;
-const getBook=()=>window.AviaBook(window.AviaIndex,document.documentElement.lang,offline);
+const getBook=()=>window.AviaBook(window.AviaIndex,document.documentElement.lang,offline,window.AviaNames||[]);
 let library=getBook();
 const normalize=s=>s.toLowerCase().replaceAll('ё','е').trim();
 function search(){
  const terms=normalize(find.value).split(/\s+/).filter(Boolean);
  const found=terms.length?library.pages.map(p=>{
+   if(!document.body.dataset.page&&p.id.startsWith('catalog'))return null;
    const name=normalize(p.title);
    const searchText=normalize([p.title,p.desc,p.tip,...(p.list||[])].join(' '));
    if(!terms.every(q=>searchText.includes(q)))return null;
@@ -43,38 +44,40 @@ function setupCatalogue(){
  const root=document.querySelector('.inventory');
  if(!root||root.dataset.attached)return;
  root.dataset.attached='1';
- const query=root.querySelector('#catalog-input'),letters=Array.from(root.querySelectorAll('[data-letter]'));
- const items=Array.from(root.querySelectorAll('.item-list li')).map(e=>({e,name:e.textContent,first:/^[0-9]/.test(e.textContent)?'0–9':e.textContent[0]}));
- const more=root.querySelector('#show-more'),results=root.querySelector('#catalog-hits');
- root.querySelector('.catalog-form').hidden=false;root.querySelector('.alphabet').hidden=false;
- let letter='',limit=54;
+ const query=root.querySelector('#catalog-input'), results=root.querySelector('#catalog-hits');
+ const table=root.querySelector('.parts-groups'), list=root.querySelector('.search-hits');
+ const data=root.querySelector('#part-index');
+ const labels=data?JSON.parse(data.content.textContent):Array.from(root.querySelectorAll('.item-list li')).map(row=>[row.textContent,row,'']);
+ const normalizeName=s=>normalize(s).replace(/[^a-zа-я0-9]+/g,' ').trim();
+ const items=labels.map(([label,where,section])=>({label,where,section,value:normalizeName(label+' '+section)}));
+ root.querySelector('.catalog-form').hidden=false;
  function display(){
+   const words=normalizeName(query.value).split(/\s+/).filter(Boolean);
+   const fragment=document.createDocumentFragment();
    let n=0;
-   const words=query.value.trim().toUpperCase().split(/\s+/);
-   for(const x of items){
-     const fit=(!letter||letter===x.first)&&words.every(w=>x.name.includes(w));
-     const show=fit&&++n<=limit;
-     x.e.hidden=!show;
+   for(const e of items){
+     const fit=words.every(word=>e.value.includes(word));
+     if(fit)++n;
+     if(!data){e.where.hidden=!fit;continue}
+     if(!fit||!words.length)continue;
+     const li=document.createElement('li'),a=document.createElement('a'),caption=document.createElement('span'),topic=document.createElement('small');
+     a.href=e.where;caption.lang='en';caption.textContent=e.label;topic.textContent=e.section;
+     a.append(caption,topic);li.append(a);fragment.append(li);
    }
+   if(data){list.replaceChildren(fragment);list.hidden=!words.length;table.hidden=!!words.length}
    results.textContent=String(n).replace(/\B(?=(\d{3})+(?!\d))/g,document.documentElement.lang==='ru'?' ':',');
-   for(const k of letters)k.setAttribute('aria-pressed',String(k.dataset.letter===letter));
-   more.hidden=n<=limit;
-   root.querySelector('#no-matches').hidden=n>0;
+   root.querySelector('#no-matches').hidden=n!==0;
  }
- function reset(){limit=54;display()}
- query.addEventListener('input',()=>{letter='';reset()});
- letters.forEach(k=>k.addEventListener('click',()=>{letter=k.dataset.letter;query.value='';reset()}));
- root.querySelector('#clear-index').addEventListener('click',()=>{letter='';query.value='';reset();query.focus()});
- more.addEventListener('click',()=>{limit+=54;display()});
- display();
+ query.addEventListener('input',display);
+ root.querySelector('#clear-index').addEventListener('click',()=>{query.value='';display();query.focus()});
+ if(query.value)display();
 }
-
 
 setupCatalogue();
 function renderOffline(stay=false){
  if(!offline)return;
  const lang=document.documentElement.lang,hash=location.hash.slice(1);
- const id=hash.startsWith('page-')?hash.slice(5):'';
+ const [id,part]=hash.startsWith('page-')?hash.slice(5).split('!'):['',''];
  const node=Object.prototype.hasOwnProperty.call(library.nodes,id)?library.nodes[id]:null;
  const article=document.getElementById('entry'),home=document.getElementById('home');
  document.body.dataset.page=node?id:'';
@@ -83,6 +86,8 @@ function renderOffline(stay=false){
  article.innerHTML=node?library.article(id):'';
  setupCatalogue();
  document.title=node?node.title+' — AVIAUNIT':window.AviaText[lang].title;
+ const pointed=node&&part&&part.startsWith('part-')?document.getElementById(part):null;
+ if(pointed){pointed.classList.add('pointed');pointed.scrollIntoView({block:'center',behavior:'instant'});return}
  if(stay)return;
  if(node||!hash||hash==='top')window.scrollTo({top:0,behavior:'instant'});
  else document.getElementById(hash)?.scrollIntoView();
